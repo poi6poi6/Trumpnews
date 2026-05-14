@@ -1,0 +1,27 @@
+newsapi:
+  api_key: YOUR_NEWSAPI_KEY_HERE
+  language: en
+
+query: Trump
+limit_per_source: 10
+
+rss_feeds:
+  - name: bbc
+    url: http://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml
+  - name: nyt_politics
+    url: https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml
+  - name: guardian_us
+    url: https://www.theguardian.com/us-news/rss
+
+storage:
+  db_path: data.db
+
+scraper:
+  timeout: 10
+  user_agent: "Mozilla/5.0 (Educational News Aggregator for university coursework)"
+
+cache:
+  enabled: true
+  db_path: cache.db
+  api_ttl: 600        # NewsAPI responses cached for 10 minutes
+  scrape_ttl: 86400   # Scraped HTML cached for 24 hours
